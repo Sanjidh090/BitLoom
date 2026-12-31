@@ -22,7 +22,7 @@ def render(v):
     for opt,j in reversed(list(zip(edits,v))):s=s.replace(opt[0],opt[j])
     start=s.index('g=->');end=s.index('e="2$')
     g=s[start:end]
-    if v[-3]:g=g.translate(str.maketrans('ae','ea'))
+    if v[-3]:g=re.sub(r'\b[ae]\b',lambda m:'e' if m[0]=='a' else 'a',g)
     if v[-2]:g=g.translate(str.maketrans('df','fd'))
     s=s[:start]+g+s[end:]
     names=dict(zip('abcdefg',v[-1]))
