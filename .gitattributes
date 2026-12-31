@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.zip binary
+deflater/deflate.c -text
+deflater/trees.c -text

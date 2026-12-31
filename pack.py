@@ -34,18 +34,19 @@ def trim(d):
 def build(dest,changes={},inverse=''):
  with Z.ZipFile('Silesia_B.zip') as z: data={n:z.read(n) for n in z.namelist()}
  data.update(changes)
+ data={n:b for n,b in data.items() if b is not None}
  for name,v in list(data.items()):
   if name.endswith('.zpaq'):
    data[name]=trim(v)
  data['zpaq.cpp']=CPP
  s=data['restore.py'].decode()
- s=s[:s.index(' def extract')]+CODE+s[s.index(' with cf.'):]
+ s=s[:s.index(' def extract')]+CODE+s[s.index(' with cf.') if " cpp('mixer')" not in s else s.index(" cpp('mixer')"):]
  s=s.replace(' for ext in',inverse+'\n for ext in')
  data['restore.py']=s.encode()
  with Z.ZipFile(dest,'x') as z:
   for n,b in sorted(data.items()):
    m=Z.ZIP_STORED
    if len(zlib.compress(b,9))<len(b):m=Z.ZIP_DEFLATED
-   if n.endswith(('.cpp','.h')) and len(lzma.compress(b))+16<len(zlib.compress(b,9)):m=Z.ZIP_LZMA
+   if n.endswith(('.cpp','.h','.c')) and len(lzma.compress(b))+16<len(zlib.compress(b,9)):m=Z.ZIP_LZMA
    z.writestr(Z.ZipInfo(n),b,compress_type=m,compresslevel=9)
 if __name__=='__main__':build('C.zip')
