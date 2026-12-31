@@ -1,0 +1,12 @@
+{
+  "sha256": "40444fdd1177a2f23df23b1a0b54405261ceb3f7e9a169c35b99191a9f67f1cc",
+  "times": [
+    2.989,
+    2.507,
+    2.481
+  ],
+  "median_s": 2.507,
+  "ruby": "ruby 3.3.8 (2025-04-09 revision b200bad6cd) [x86_64-linux-gnu]",
+  "cpus": 12,
+  "python": "Python 3.14.4"
+}
