@@ -1,0 +1,37 @@
+{
+  "name": "BitLoom-E.zip",
+  "sha256": "5f99bc67f6f3c5419cce0a1744e8d4d9fbc22b8092abe2b4c5684f7606b184ec",
+  "archive_bytes": 27353513,
+  "rest": "cd307f014901ec9eba5f3eda2f6e93648ac23e36f78385f87367a9f977db8a2f",
+  "rest_stamp": "20261231200115",
+  "mixes": {
+    "compact": "03480059ea034ec6a58e804260b1e8e5a0fb852b5dcb296fd1035a96559d3a08",
+    "tarpack": "931c238691a10c6c24b3ca1f9e85e888774294a650f6dd79a1204ae2947fb799",
+    "office.rel": "78f2942a35707f72dd6c4795626b4a920d40a634518f983f53e9fd8d422ab7c8",
+    "xml.p": "3d31b5540838468c565953116e94ba93082dd5808fc3b2156b744f5ed40a84f7",
+    "c2": "67a45686649854beb66058ea4cde88e618b40d4b16dd9eb86c747180888a4625",
+    "dynamic": "fa604c1592e064ccc3af6180a63bb4774d88bdbcddc60f76ab2e0e82c9bbac12"
+  },
+  "zpaq": {
+    "webster.words": {
+      "key": "rich",
+      "stamp": "20261231201208",
+      "sha256": "c8c97bda3a8e20bd0054120bd45518fd6654d396ee5c8786b903f1ae3df7be8f"
+    },
+    "icons": {
+      "key": "rich",
+      "stamp": "20261231201833",
+      "sha256": "46d84cb22e491e097d16c800d6ef10e51c329e4cf73f553a39b152835ac146d1"
+    },
+    "dickens.words": {
+      "key": "rich",
+      "stamp": "20261231201833",
+      "sha256": "75cdf367f1f88185fabf18c89c4b02c3912332c9bffd7c5bf3dff29063daa382"
+    },
+    "pdf": {
+      "key": "rich",
+      "stamp": "20261231202247",
+      "sha256": "8b26c5c4383a624327f4afb141020bb53813459805dc8722ccc2bc050c4c3bfe"
+    }
+  }
+}

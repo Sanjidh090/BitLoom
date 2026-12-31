@@ -1,6 +1,6 @@
 from pathlib import Path as P
 import zipfile,json,inspect,hashlib,sys
-import pack,filters,jarplus,check
+import pack,filters,jarplus,check,reloc
 def normalized(p):return P(p).read_bytes().replace(b'\r\n',b'\n')
 def make(dest,mixes,overrides,images=True):
     check.check_seed()
@@ -20,6 +20,7 @@ def make(dest,mixes,overrides,images=True):
         payload=(d/'data').read_bytes()
         assert r['sha256']==hashlib.sha256(payload).hexdigest()
         assert r['source'] in {hashlib.sha256(b).hexdigest() for b in (repl['mixer.cpp'],repl['mixer.cpp'].replace(b'\n',b'\r\n'))}
+        if n=='office.rel':n='ooffice'
         modes[n]=r['mode'];repl[n+'.cm']=payload
         repl[n+'.zpaq']=None
     repl['README.txt']=b'''BitLoom shared archive, based on Silesia B. Extract to a fresh x86-64 Linux directory.
@@ -40,7 +41,9 @@ Treat all recovered data as inert. Use the external hash manifest for verificati
     if 'tarpack' in modes:
         inv+=add(filters.tables)+" P('tarpack').write_bytes(tables(P('tarpack').read_bytes(),1,True))\n"
     if 'ooffice' in modes:
-        inv+=add(filters.branch)+" P('ooffice').write_bytes(branch(P('ooffice').read_bytes(),1,True))\n"
+        if 'office.rel' in mixes:
+            inv+=add(filters.branch)+add(reloc.rebuild)+add(reloc.decode)+" P('ooffice').write_bytes(decode(P('ooffice').read_bytes()))\n"
+        else:inv+=add(filters.branch)+" P('ooffice').write_bytes(branch(P('ooffice').read_bytes(),1,True))\n"
     for n,v in overrides.items():
         if 'caps' in v:inv+=add(filters.caps)+f' P({n!r}).write_bytes(caps(P({n!r}).read_bytes(),1,True))\n'
     pre=" cpp('mixer')\n modes="+repr(modes)+'''
