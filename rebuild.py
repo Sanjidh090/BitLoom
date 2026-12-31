@@ -67,7 +67,7 @@ def main(recipe):
             a.write_bytes(re.sub(rb'jDC\d{14}(?=[cdhi]\d{10})',b'jDC'+spec['stamp'].encode(),a.read_bytes()))
             if not valid(a,spec['sha256']):raise ValueError('stream digest mismatch '+str(a))
         overrides[n]=str(a)
-    a=P('rebuilt-'+recipe['name']+'.zip')
+    a=P('rebuilt-'+recipe['name'])
     if not a.exists():assemble.make(a,list(names),overrides)
     print('Whole ZIP',a.stat().st_size,check.sha(a),flush=True)
     if not valid(a,recipe['sha256']):raise ValueError('Container differs. Check Python, zlib and liblzma versions.')
