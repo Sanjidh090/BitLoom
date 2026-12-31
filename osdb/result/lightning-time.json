@@ -1,0 +1,9 @@
+{
+  "source": "Transcribed from Lightning OSDB timing.log after all search workers exited",
+  "sha256": "40444fdd1177a2f23df23b1a0b54405261ceb3f7e9a169c35b99191a9f67f1cc",
+  "times": [13.251, 12.904, 12.957],
+  "median_s": 12.957,
+  "ruby": "ruby 3.2.3 (2024-01-18 revision 52bb2ac0a6) [x86_64-linux-gnu]",
+  "cpus": 4,
+  "python": "Python 3.12.3"
+}

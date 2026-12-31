@@ -41,3 +41,20 @@ The first Ruby implementation was derived from the kit. We then adapted the Appe
 | Same mask with shorter runner | 581 |
 
 The source of the targeted search is [target.py](target.py). Mask 16779265 selects bits 0, 11 and 24. The [first Lightning search](https://github.com/Sanjidh090/BitLoom/tree/35e0b24f4326f00563666365204627db734082ec/osdb) used a broader name replacement that could also change method names. The current code restricts those replacements. The run used this Codex session with local checks and one free four-vCPU Lightning Studio. No Gemini model was invoked. The exact model version of the session was not independently confirmed.
+
+## Verification and timings
+
+Lightning fetched the published archive with wget, confirmed byte equality with its independently built copy, and ran three isolated restores after all the search processes finished. Each run includes Bubblewrap startup, PAQ extraction, Ruby generation and the parent hash check.
+
+| Host | Available CPU threads | Three runs in seconds | Median |
+| --- | ---: | --- | ---: |
+| [Local WSL](result/local-time.json) | 12 | 2.989, 2.507, 2.481 | 2.507 s |
+| [Free Lightning Studio](result/lightning-time.json) | 4 | 13.251, 12.904, 12.957 | 12.957 s |
+
+These timings describe this particular generator and runtime. Ruby versions, library paths and host scheduling differ. The data do not establish a general CPU speed ratio.
+
+```sh
+python3 timing.py result/osdb.kolm 40444fdd1177a2f23df23b1a0b54405261ceb3f7e9a169c35b99191a9f67f1cc
+```
+
+The on-Studio ledgers retained 191 initial, 959 scope-aware, 420 targeted and 200 column-order scores. These counts include ties and repeated candidates across searches. Seven order-search entries reached 581 bytes. The first verified winner is preserved here. All four ledgers are under lab/osdb-v1 in the Studio, in lightning, improved, targeted and order/permuted respectively. Only their summary and the winning artifact are published here.
