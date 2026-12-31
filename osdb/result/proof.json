@@ -1,0 +1,10 @@
+{
+  "archive_bytes": 581,
+  "header": 50,
+  "decoder": 51,
+  "payload": 480,
+  "sha256": "40444fdd1177a2f23df23b1a0b54405261ceb3f7e9a169c35b99191a9f67f1cc",
+  "output_sha256": "60f027179302ca3ad87c58ac90b6be72ec23588aaa7a3b7fe8ecc0f11def3fa3",
+  "original_bytes": 10085684,
+  "decode_s": 3.676
+}
