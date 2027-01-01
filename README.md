@@ -6,7 +6,7 @@ BitLoom measures the finished ZIP against all 211,938,580 bytes of the [Silesia 
 
 ## Results
 
-**[OSDB follow-up](osdb/)** — A separate 581-byte archive restores 10,085,684 bytes. This saves three bytes over the published 584-byte example by optimizing the Appendix H generator and its runner. The original full-corpus measurements below are unchanged.
+**[OSDB follow-up](osdb/)** - A separate 580-byte archive restores 10,085,684 bytes. This saves four bytes over the published 584-byte example by optimizing the Appendix H generator and its runner. The original full-corpus measurements below are unchanged.
 
 **[BitLoom E](BitLoom-E.zip) is 27,353,513 bytes**, a reduction of 1,300,590 bytes (4.54%) from B. Its 1.03251 bits per original byte include the complete ZIP, decoder sources, model parameters, side data and metadata. The [paper](https://arxiv.org/abs/2612.43157) reports 21,891,409 bytes. E would need to save another 5,462,105 bytes to beat that number.
 

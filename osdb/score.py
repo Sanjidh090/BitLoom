@@ -2,7 +2,7 @@ from pathlib import Path as P
 import os,sys,hashlib,struct,json,subprocess as sp,shutil,tempfile,time
 REF=bytes.fromhex("60f027179302ca3ad87c58ac90b6be72ec23588aaa7a3b7fe8ecc0f11def3fa3")
 HEADER=struct.Struct("<4sBBQ32sI")
-SCRIPT=b"import os;os.system('cat>p;paq8px -d p r>l;ruby r')"
+SCRIPT=b"import os;os.system('dd>p;paq8px -d p r>l;ruby r')"
 PAQ=P(os.getenv("PAQ","./paq8px")).resolve()
 def offline(cmd):
     a=['bwrap','--unshare-all','--die-with-parent','--ro-bind','/usr','/usr','--symlink','usr/bin','/bin','--symlink','usr/lib','/lib','--symlink','usr/lib64','/lib64','--dev','/dev','--proc','/proc','--tmpfs','/tmp','--dir','/work','--chdir','/work','--ro-bind',str(PAQ),'/tools/paq8px','--clearenv','--setenv','PATH','/tools:/usr/bin:/bin','--setenv','HOME','/tmp','--setenv','LC_ALL','C']

@@ -1,12 +1,12 @@
-"""Vary the alphabet of delta-coded field lengths, including the unused first entry."""
+"""Vary the alphabet of delta-coded field lengths, preserving all entries."""
 from tune import *
 def text(v):
-    offset,initial,form,start,letter,quote,flip=v
+    offset,form,start,letter,quote,flip=v
     s=BASE
     i=s.index('2$100');j=s.index('".bytes',i)
     delta=[ord(c)-48 for c in s[i:j]]
-    # Entry zero is literal text. Only the sum of the first two steps affects later entries.
-    delta[:2]=[initial,2-(start+9)-initial]
+    # The literal first string still has a length byte. After nine shuffles c=start+9.
+    delta[0]=14-(start+9)
     b=''.join(chr(offset+x) for x in delta)
     if any(ord(c)<32 or ord(c)>126 for c in b):return
     q=['"',"'"][quote]
@@ -23,10 +23,10 @@ def text(v):
 def screen(n,seed,folder):
     rng=random.Random(seed)
     d=P(folder);d.mkdir(exist_ok=True)
-    zero=[48,2,0,3,'a',0,0];assert text(zero)==BASE.encode()
-    pending=[zero]+[[i,2,0,3,'a',0,0] for i in range(44,111)]+[[48,i,0,3,'a',0,0] for i in range(-16,7)]
-    pool=[(581,zero)];best=581;seen=set()
-    values=[range(44,111),range(-16,7),range(5),range(6),'abdefg',range(2),range(8)]
+    zero=[48,0,3,'a',0,0];assert text(zero)==BASE.encode()
+    pending=[zero]+[[i,0,3,'a',0,0] for i in range(44,111)]+[[48,0,i,'a',0,0] for i in range(10)]
+    pool=[(581,zero)];best=580;seen=set()
+    values=[range(44,111),range(5),range(10),'abdefg',range(2),range(8)]
     with cf.ThreadPoolExecutor(3) as executor,open(d/'ledger.jsonl','a') as log:
         while len(seen)<n:
             batch={}
@@ -36,7 +36,7 @@ def screen(n,seed,folder):
                 else:
                     v=rng.choice(pool)[1].copy()
                     for _ in range(rng.choice([1,1,2,3])):
-                        j=rng.randrange(7);v[j]=rng.choice(values[j])
+                        j=rng.randrange(6);v[j]=rng.choice(values[j])
                 s=text(v)
                 if s and s not in seen:seen.add(s);batch[s]=v
             if not batch:break
